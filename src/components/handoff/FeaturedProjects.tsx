@@ -94,11 +94,12 @@ export function FeaturedProjects() {
     <>
       <section id="work" className="pf-inner" data-section="true">
         <div className="pf-section-head">
-          <div className="pf-eyebrow">Selected Work</div>
-          <h2 className="pf-h2">Featured Projects</h2>
+          <div className="pf-eyebrow">Research</div>
+          <h2 className="pf-h2">Research & Projects</h2>
           <p className="pf-lead">
-            The systems I&apos;d walk you through first. Expand a card for
-            problem, approach, and result.
+            Studies and systems on how vision holds up when real-world
+            conditions change. Expand a card for the question, method, and
+            result.
           </p>
         </div>
 

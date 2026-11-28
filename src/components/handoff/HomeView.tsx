@@ -12,7 +12,6 @@ import {
 } from "@/content/handoff";
 import { FeaturedProjects } from "./FeaturedProjects";
 import { HomeNav } from "./Nav";
-import { ContactForm } from "./ContactForm";
 
 function GithubIcon() {
   return (
@@ -55,7 +54,7 @@ export function HomeView() {
             <p className="pf-hero-lead">{handoffProfile.lead}</p>
             <div className="pf-cta-row">
               <a href="#work" className="pf-btn-primary">
-                View Work ↓
+                View Research ↓
               </a>
               <a href={`mailto:${handoffProfile.email}`} className="pf-btn-secondary">
                 Email
@@ -103,11 +102,11 @@ export function HomeView() {
 
         <section className="pf-inner" data-section="true">
           <div className="pf-section-head">
-            <div className="pf-eyebrow">Engineering Principles</div>
-            <h2 className="pf-h2">How these systems are meant to fail safely</h2>
+            <div className="pf-eyebrow">Research & Engineering Principles</div>
+            <h2 className="pf-h2">What I check before trusting a model</h2>
             <p className="pf-lead">
-              A few things I try to stick to on every project below, based on
-              choices I actually made, not just ideas I like.
+              A few rules I follow across the projects below. Each one comes
+              from a decision I made or a result I measured.
             </p>
           </div>
           <div className="pf-principles-grid">
@@ -292,7 +291,6 @@ export function HomeView() {
                 </a>
               </div>
             </div>
-            <ContactForm />
           </div>
           <div className="pf-footer-copy">{handoffProfile.copyright}</div>
         </div>

@@ -105,12 +105,13 @@ export interface CaseStudyAssumption {
 export const handoffProfile = {
   name: "Moneeb Hussain",
   mark: "MH",
-  eyebrow: "AI Systems · Computer Vision · Robotics · Intelligent Automation",
+  eyebrow:
+    "Computer Vision · Perception Reliability · Intelligent Automation · Multimodal AI",
   statement:
-    "Turning machine-learning research into systems that ship, from perception to action.",
-  lead: "I am Moneeb Hussain, a software engineer and mechatronics graduate building computer-vision, multimodal-AI and operational decision systems across physical and digital environments.",
+    "Building vision systems that stay reliable when the real world changes.",
+  lead: "I'm a mechatronics engineer and senior software engineer studying how vision models hold up when sensing conditions shift, such as a new camera, new lighting or a different resolution. I built a vision-driven checkout system on real conveyor hardware, and I've since run studies on camera recapture, resolution shift, and how vision-language models identify products.",
   email: "moneebhussain539@gmail.com",
-  phone: "+92 (321) 4694262",
+  phone: "+92 (321) 469-4262",
   phoneHref: "tel:+923214694262",
   github: "https://github.com/Moneeb-Hussain",
   linkedin: "https://www.linkedin.com/in/moneebhussain112/",
@@ -118,9 +119,9 @@ export const handoffProfile = {
   resumeDownloadName: "Moneeb-Hussain-Resume.pdf",
   headshotSrc: "/assets/headshot.png",
   headshotAlt: "Portrait of Moneeb Hussain",
-  footerHeading: "Let's build something.",
+  footerHeading: "Let's talk research.",
   footerLead:
-    "Aspiring researcher in computer vision and intelligent systems. Open to graduate research, collaborations, and applied AI opportunities.",
+    "I work on computer vision and perception reliability and am open to graduate research opportunities and research collaborations.",
   copyright: "© 2026 Moneeb Hussain",
 } as const;
 
@@ -149,12 +150,18 @@ export const handoffNav = [
 ] as const;
 
 export const STATS: HandoffStat[] = [
-  { value: "98.78%", label: "Detection accuracy, Retail Checkout" },
-  { value: "3.9s → 1.2s", label: "API latency cut at Septem Systems" },
-  { value: "3,500", label: "Training images across 70 classes" },
-  { value: "150+", label: "Learners mentored at iCodeGuru" },
-  { value: "Top 4%", label: "HackerRank Orchestrate, 10,000+ entrants" },
   { value: "7+", label: "International hackathons" },
+  {
+    value: "Top 5%",
+    label: "GenAI Program by Pak Angels USA & PEC Pakistan",
+  },
+  {
+    value: "5+",
+    label: "Years of professional engineering experience",
+  },
+  { value: "500+", label: "Learners mentored at iCodeGuru" },
+  { value: "Top 3%", label: "HackerRank Orchestrate, 12,885 entrants" },
+  { value: "98.78%", label: "Detection accuracy, Retail Checkout" },
 ];
 
 export const PROJECTS: HandoffProject[] = [
@@ -184,6 +191,110 @@ export const PROJECTS: HandoffProject[] = [
     sourceHref: "https://github.com/Moneeb-Hussain",
     caseStudyHref: "/retail-checkout",
     impact: 13,
+  },
+  {
+    id: "camera-robust-recognition",
+    featured: true,
+    title: "Camera-Robust Product Recognition",
+    date: "Sep 2026 – Present",
+    tags: ["Computer Vision"],
+    blurb:
+      "CLIP product recognition under real capture distortions, comparing learned augmentations with fixed ones.",
+    problem:
+      "A classifier that looks strong on synthetic distortion can still drop when the same product is recaptured on a phone.",
+    approach:
+      "Adapted TIACam learned distortions into a CLIP classifier with adversarial training and a text-anchoring loss, then compared that setup with fixed augmentation and zero-shot CLIP on Freiburg Groceries.",
+    result:
+      "67% accuracy vs 58% (fixed aug.) and 29% (zero-shot) on 988 moderately distorted images. On 25 phone recaptures, fixed augmentation led 76% vs 68%, while a feature-space margin gap stayed hidden by accuracy: about 71% (learned) vs 39% (fixed).",
+    stack: [
+      "Python",
+      "PyTorch",
+      "CLIP",
+      "Google Colab",
+      "Adversarial Augmentation",
+      "Feature-Space Analysis",
+    ],
+    sourceHref: "https://github.com/Moneeb-Hussain/camera-robust-recognition",
+    caseStudyHref: null,
+    impact: 14,
+  },
+  {
+    id: "aerial-landuse",
+    featured: true,
+    title: "Aerial Land-Use Classification under Resolution Shift",
+    date: "Sep 2026",
+    tags: ["Computer Vision"],
+    blurb:
+      "ResNet-50 transfer-learning study of how aerial land-use accuracy collapses when pixel size changes.",
+    problem:
+      "A land-use model trained at one satellite resolution can fail when the same classes appear at a coarser ground sample distance.",
+    approach:
+      "Benchmarked four ResNet-50 transfer-learning strategies across simulated 0.3 to 4.8 m resolutions, from UC Merced to EuroSAT RGB, including random pixel-size training and few-shot fine-tuning on real tiles.",
+    result:
+      "Random pixel-size training cut simulated accuracy loss to 25 points, vs 66 to 75 for other strategies. Simulated 4.8 m still reached 80%, while real EuroSAT tiles sat at 27 to 32% (chance 20%). Five to ten labeled tiles per class recovered most of that gap.",
+    stack: [
+      "Python",
+      "PyTorch",
+      "ResNet-50",
+      "Transfer Learning",
+      "Data Augmentation",
+      "Remote Sensing",
+    ],
+    sourceHref:
+      "https://github.com/Moneeb-Hussain/aerial-landuse-resolution-shift",
+    caseStudyHref: null,
+    impact: 12,
+  },
+  {
+    id: "regionalpack-vlm",
+    featured: true,
+    title: "RegionalPack-VLM",
+    date: "Oct 2026",
+    tags: ["Computer Vision", "GenAI"],
+    blurb:
+      "Small-scale study of whether a vision-language model can read packaging yet still miss the product line.",
+    problem:
+      "A model can transcribe text on a pack and still fail to name the specific product, which matters for retail recognition outside a closed catalog.",
+    approach:
+      "Released a 60-image benchmark of 20 retail products and evaluated Qwen3-VL-2B on 180 prompts covering product identification, multilingual OCR, and categorization, with reproducible scoring and error analysis.",
+    result:
+      "Hugging Face dataset passed 500 downloads as of Nov 2026. Frozen scoring matched 13 of 18 products; post-hoc review reached 15 of 18. The main finding is a reading vs recognition gap, not a leaderboard claim.",
+    stack: [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Qwen3-VL",
+      "OCR",
+    ],
+    sourceHref: "https://github.com/Moneeb-Hussain/RegionalPack-VLM",
+    caseStudyHref: null,
+    impact: 12,
+  },
+  {
+    id: "surface-dance",
+    featured: true,
+    title: "Surface Dance",
+    date: "Nov 2026 · NASA Space Apps",
+    tags: ["Computer Vision"],
+    blurb:
+      "SAR surface-change visualization on NISAR imagery, including open-water detection and polarization views.",
+    problem:
+      "Optical satellites cannot see the surface through clouds or at night, so radar is what remains for tracking water and land change.",
+    approach:
+      "Implemented Otsu-based open-water detection on NISAR SAR imagery, computed water area in km2, and compared HH/HV polarization plus radar backscatter to map surface change.",
+    result:
+      "Shipped as a NASA Space Apps Challenge prototype for interactive SAR comparison. Radar change alone does not name the cause, which the writeup treats as an open question.",
+    stack: [
+      "Python",
+      "SAR",
+      "NISAR",
+      "Geospatial Analysis",
+      "Remote Sensing",
+    ],
+    sourceHref:
+      "https://github.com/Moneeb-Hussain/NISAR-Satellite-Radar-Change-Detection-and-Visualization",
+    caseStudyHref: null,
+    impact: 11,
   },
   {
     id: "heatlens",
@@ -265,11 +376,11 @@ export const PROJECTS: HandoffProject[] = [
     date: "Hack-Nation · VC Brain Hackathon",
     tags: ["GenAI"],
     blurb:
-      "Multi-agent pipeline that screens startups, drafts memos, and argues with its own conclusions before a human signs off.",
+      "Evidence-grounded venture screening that labels each pitch-deck claim as supported, contradicted, or unverifiable.",
     problem:
       "Early-stage screening means reading founder materials, filings, and market context at volume - slow and inconsistent when done by hand.",
     approach:
-      "Contributed to the backend and trustworthy-AI path: discovery → extraction → screening → diligence → memo, then adversarial review and verification, with a required human decision and a full audit trail.",
+      "Architected a claim-level verification pipeline, then an adversarial re-check and an LLM-free, auditable decision brief, keeping the final call with a human.",
     result:
       "Hackathon research prototype of a trust-oriented screening pipeline. Not investment advice; no customers or production deployment claimed.",
     stack: ["Next.js", "FastAPI", "SQLite", "OpenAI", "Multi-agent pipeline"],
@@ -308,7 +419,7 @@ export const PROJECTS: HandoffProject[] = [
     approach:
       "Designed a terminal agent that routes and triages tickets across HackerRank, Claude, and Visa-related corpora for the Orchestrate competition.",
     result:
-      "Finished top 4% - rank 373 of roughly 10,000 entrants after a judged interview round.",
+      "Finished top 3% worldwide of 12,885, triaging HackerRank, Anthropic, and Visa support tickets.",
     stack: ["Python", "LLM Agents", "Terminal Tooling"],
     sourceHref: null,
     caseStudyHref: null,
@@ -412,16 +523,16 @@ export const PROJECTS: HandoffProject[] = [
   },
   {
     id: "robowars",
-    title: "RoboWars",
+    title: "Combat Robots",
     date: "UET Lahore · Competition",
     tags: ["Robotics"],
     blurb:
-      "Combat robot built for an institutional RoboWars competition.",
+      "Combat robot built for an institutional robotics competition.",
     problem:
       "A combat platform has to drive, survive contact, and stay controllable under impact.",
     approach:
       "Built and piloted the robot covering mechanical design, drive control, and durability.",
-    result: "Winner, RoboWars, institutional robotics competitions.",
+    result: "Winner, Combat Robots, institutional robotics competitions.",
     stack: ["Embedded Systems", "Motor Control", "Mechanical Design"],
     sourceHref: null,
     caseStudyHref: null,
@@ -431,67 +542,112 @@ export const PROJECTS: HandoffProject[] = [
 
 export const PRINCIPLES: HandoffPrinciple[] = [
   {
-    title: "Constrain the problem before scaling it",
-    text: "The retail-checkout thesis worked because the fixed rig and lighting bounded the problem: the model only had to be confident within that controlled setup. Scope discipline usually beats a bigger model.",
-  },
-  {
-    title: "Human approval before consequential action",
-    text: "Livestock AI routes every high-severity case through a vet-escalation path before advice reaches a farmer. Decision support should inform judgment, not replace it.",
+    title: "Bound the problem, then test the boundary",
+    text: "The retail-checkout thesis worked because the fixed rig and lighting bounded the problem. My later projects ask what happens when that boundary moves: distorted phone captures of products, and aerial images at a different resolution than the model was trained on.",
   },
   {
     title: "State the limits as clearly as the results",
-    text: "A controlled-lab accuracy figure is not a real-world benchmark. The retail-checkout writeup documents its working assumptions, occlusion, catalog closure, packaging orientation, alongside the 98.78% number.",
+    text: "A controlled-lab accuracy figure is not a real-world benchmark. The checkout writeup lists its assumptions (occlusion, catalog closure, packaging orientation) next to the 98.78% number. My aerial study reports its 27-32% accuracy on real EuroSAT tiles (chance is 20%) right next to its simulated gains.",
   },
   {
-    title: "Match training data to deployment reality",
-    text: "The retail-checkout dataset was captured on the exact conveyor rig it would run on, not sourced from generic product photography, closing the gap between training and deployment distributions.",
+    title: "Find out what the model is actually getting wrong",
+    text: "One accuracy number can hide where a model breaks. In RegionalPack-VLM, Qwen3-VL-2B read the label text correctly but still identified the wrong product. Scoring reading and recognition separately showed that the gap was in recognition.",
+  },
+  {
+    title: "Keep a human on consequential decisions",
+    text: "Livestock AI sends every high-severity case to a vet before advice reaches a farmer. FirstCheck flags each claim as supported, contradicted or unverifiable, and a person makes the final call. Decision support should inform judgment, not replace it.",
   },
 ];
 
 export const EXPERIENCE: HandoffExperience[] = [
   {
-    period: "Feb 2026 – Present",
-    role: "Technical Trainer & Moderator",
-    org: "iCodeGuru · Remote, Silicon Valley",
+    period: "Oct 2026 – Nov 2026",
+    role: "Section Leader",
+    org: "Stanford Code in Place · Remote, Stanford, USA",
     bullets: [
-      "Mentored 80+ underprivileged learners across programming, data structures, and AI-focused training.",
-      "Co-designed a 6-week Python-to-GenAI curriculum for a cohort of 150+ enrolled learners.",
-      "Designed a two-part MATLAB/Simulink control-systems workshop, from PID fundamentals to closed-loop robustness.",
+      "Section Leader for Code in Place X and Probability for AI, reaching 10,000+ learners across 190 countries.",
+      "Delivered weekly sections on probabilistic reasoning behind ML, adapted from Stanford's flagship CS109.",
+      "Led CS106A-inspired sections on programming methodology and algorithmic problem-solving.",
+      "Ran hands-on sessions on MLE, neural network training, adversarial attacks, and model calibration analysis.",
+    ],
+  },
+  {
+    period: "Aug 2026 – Sep 2026",
+    role: "Leadership Fellowship",
+    org: "Aspire Institute · Aspire Leaders Program · Founded by Harvard Business School faculty",
+    bullets: [
+      "Completed 40 hours of global leadership training in critical thinking, communication, and social impact.",
+    ],
+  },
+  {
+    period: "Oct 2025 – Present",
+    role: "Trainer & Moderator",
+    org: "iCodeGuru · Remote, Silicon Valley, USA",
+    bullets: [
+      "Mentored 500+ underprivileged learners, teaching Python, OS, DSA, AI, and ML in live bootcamps.",
+      "Delivered 3 MATLAB/Simulink workshops on PID control, robustness, sensor noise, and measurement delays.",
+      "Led a 90-minute workshop, Why Vision Models Fail on Real-World Images, on feature-space robustness.",
     ],
   },
   {
     period: "Oct 2023 – Present",
-    role: "Software Engineer II",
+    role: "Senior Software Engineer",
     org: "Septem Systems · Lahore, Pakistan",
     bullets: [
-      "Built production workflows across front-end, backend APIs, secure workflows, CI/CD, and GCP deployments.",
-      "Reduced API latency from 3.9s to 1.2s through SQL optimization, legacy refactoring, and debugging.",
-      "Recognized as Employee of the Quarter for problem-solving and reliable delivery.",
+      "Developed and deployed production software end to end, from interface to backend services and cloud deployment.",
+      "Cut API latency by 69% (3.9s to 1.2s) by diagnosing bottlenecks and redesigning database queries and legacy code.",
+      "Resolved urgent production issues, mentored interns, and was recognized as Employee of the Quarter.",
     ],
   },
   {
     period: "Aug 2021 – Aug 2023",
-    role: "Engineer",
+    role: "Mechatronics Engineer",
     org: "Style Textile Pvt. Ltd. · Lahore, Pakistan",
     bullets: [
-      "Analyzed PLC logic, electrical schematics, and I/O behavior to troubleshoot automation faults.",
-      "Validated hardware-control integration during ASRS warehouse-automation commissioning and deployment.",
+      "Diagnosed automation faults by tracing PLC logic, electrical schematics, and I/O signals.",
+      "Validated hardware-control integration during ASRS warehouse automation commissioning and deployment.",
     ],
   },
 ];
 
 export const SKILL_GROUPS: HandoffSkillGroup[] = [
   {
-    title: "AI, ML & GenAI",
-    items: ["Generative AI", "Multimodal AI", "LLM Agents", "Multi-Agent Systems"],
+    title: "Machine Learning",
+    items: [
+      "PyTorch",
+      "Hugging Face",
+      "Transfer Learning",
+      "Data Augmentation",
+      "Robustness Evaluation",
+    ],
   },
   {
     title: "Computer Vision",
-    items: ["OpenCV", "Object Detection", "Image Processing", "Image Annotation"],
+    items: [
+      "OpenCV",
+      "YOLO",
+      "CLIP",
+      "SegFormer",
+      "Vision-Language Models",
+      "Object Detection",
+      "Image Annotation",
+    ],
+  },
+  {
+    title: "Generative & Multimodal AI",
+    items: ["Multimodal AI", "LLM Agents", "Multi-Agent Systems"],
   },
   {
     title: "Programming",
-    items: ["Python", "MATLAB", "JavaScript", "TypeScript", "Pandas", "NumPy"],
+    items: [
+      "Python",
+      "MATLAB",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "JavaScript",
+      "TypeScript",
+    ],
   },
   {
     title: "Robotics & Control",
@@ -499,36 +655,56 @@ export const SKILL_GROUPS: HandoffSkillGroup[] = [
       "ROS",
       "Simulink",
       "Arduino",
+      "PLC",
       "Control Systems",
       "Sensor/Actuator Integration",
     ],
   },
   {
-    title: "Backend & Cloud",
-    items: ["FastAPI", "Node.js", "NestJS", "Next.js", "React.js", "Docker", "GCP"],
-  },
-  {
-    title: "Databases & Tools",
-    items: ["MySQL", "MongoDB", "PostgreSQL", "Supabase", "Git", "GitHub"],
+    title: "Software & Cloud",
+    items: [
+      "FastAPI",
+      "Node.js",
+      "React",
+      "REST APIs",
+      "SQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "GCP",
+      "CI/CD",
+      "Git",
+    ],
   },
 ];
 
 export const RESEARCH_INTERESTS: HandoffResearchInterest[] = [
   {
+    title: "Robustness under capture shift",
+    text: "Accuracy that looks strong in-domain can hide a drop after phone recapture, resolution change, or packaging the model has not seen. I keep measuring that gap instead of treating a lab score as the story.",
+    question:
+      "When does a feature-space failure show up before top-1 accuracy does, and what training actually closes that gap?",
+    relatedProjects: [
+      "Camera-Robust Product Recognition",
+      "Aerial Land-Use Classification under Resolution Shift",
+      "RegionalPack-VLM",
+    ],
+  },
+  {
     title: "Resource-aware computer vision",
     text: "Object detection and perception pipelines that stay accurate under real hardware constraints: limited compute, fixed cameras, and tight per-item time budgets, rather than assuming a GPU-rich deployment.",
     question:
-      "How much accuracy can lightweight detectors like YOLOv4-tiny recover through better data curation instead of bigger models?",
+      "How much accuracy can a small, edge-deployable detector recover through better data curation instead of a bigger model?",
     relatedProjects: ["Automatic Retail Checkout V-3"],
   },
   {
-    title: "Intelligent sensing & computational imaging",
-    text: "Extending perception beyond a single RGB camera, combining classical image processing with learned models to make sensing more robust in constrained physical setups.",
+    title: "Classical and learned vision together",
+    text: "The checkout pipeline relied on lighting control, fixed geometry and classical preprocessing (edge detection, orientation correction) before the detector ever saw an image. I want to understand how much of that structure a learned model can replace, and where it still can't.",
     question:
-      "Where does classical computer vision (lighting control, fixed geometry, calibration) still outperform end-to-end learned pipelines in constrained environments?",
+      "Where does classical computer vision still beat an end-to-end learned pipeline in a constrained physical setup?",
     relatedProjects: [
       "Automatic Retail Checkout V-3",
-      "Industrial ASRS Commissioning",
+      "Aerial Land-Use Classification under Resolution Shift",
     ],
   },
   {
@@ -536,20 +712,24 @@ export const RESEARCH_INTERESTS: HandoffResearchInterest[] = [
     text: "Systems that combine text, vision, and voice input to make structured, safety-checked decisions, and that route uncertain or high-severity cases to a human instead of guessing.",
     question:
       "How should severity labels and escalation paths in a triage system be tested for reliability, rather than assumed to work?",
-    relatedProjects: ["Livestock AI Assistant", "HeatLens"],
+    relatedProjects: [
+      "Livestock AI Assistant",
+      "FirstCheck",
+      "RegionalPack-VLM",
+    ],
   },
 ];
 
 export const ACHIEVEMENTS: HandoffAchievement[] = [
   {
     mark: "01",
-    category: "Competition Win",
-    text: "Winner, Harvard CS50x Puzzle Day, perfect 10/10 score as Team Lead.",
+    category: "Teaching",
+    text: "Section Leader, Stanford Code in Place X and Probability for AI (10,000+ learners, 190 countries).",
   },
   {
     mark: "02",
-    category: "Global Ranking",
-    text: "Top 4% of 10,000+ entrants, HackerRank Orchestrate (support-ticket triage agent).",
+    category: "Competition Win",
+    text: "Winner, Harvard CS50x Puzzle Day, perfect 10/10 score as Team Lead.",
   },
   {
     mark: "03",
@@ -558,33 +738,43 @@ export const ACHIEVEMENTS: HandoffAchievement[] = [
   },
   {
     mark: "04",
+    category: "Global Ranking",
+    text: "Top 3% worldwide of 12,885 in HackerRank Orchestrate, triaging HackerRank, Anthropic, and Visa support tickets.",
+  },
+  {
+    mark: "05",
     category: "Honour",
     text: "Pre-Finalist and Special Honour recipient, International Computer Science Competition 2026.",
   },
   {
-    mark: "05",
+    mark: "06",
+    category: "Robotics",
+    text: "Winner, Line Following Robot and Robot Combat at inter-university robotics competitions.",
+  },
+  {
+    mark: "07",
     category: "Program",
     text: "Top 5% performer, GenAI Program by Pak Angels USA & PEC Pakistan.",
   },
   {
-    mark: "06",
-    category: "Robotics",
-    text: "Winner, Line Following Robot and RoboWars, institutional robotics competitions.",
-  },
-  {
-    mark: "07",
+    mark: "08",
     category: "Leadership",
     text: "Team Lead, 5+ international AI hackathons.",
   },
   {
-    mark: "08",
+    mark: "09",
+    category: "Fellowship",
+    text: "Aspire Leaders Program, Aspire Institute. Founded by Harvard Business School faculty. 40 hours of global leadership training.",
+  },
+  {
+    mark: "10",
     category: "Fellowship",
     text: "Stanford-Funded Fellowship with Honors.",
   },
   {
-    mark: "09",
+    mark: "11",
     category: "Certification",
-    text: "IELTS Academic, Band 7 overall (C1).",
+    text: "IELTS Academic, CEFR C1.",
   },
 ];
 
@@ -592,7 +782,7 @@ export const EDUCATION = {
   school: "University of Engineering and Technology, Lahore",
   degree: "BS, Mechatronics & Control Engineering",
   tools:
-    "MATLAB/Simulink for feedback-control modeling · ROS for robot communication and simulation",
+    "Coursework: Computer Programming, Intelligent Systems, Probability and Statistics, Embedded Systems.",
   years: "2017 – 2021",
   cgpa: "CGPA 3.16 / 4.0",
 } as const;
