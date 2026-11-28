@@ -106,10 +106,10 @@ export const handoffProfile = {
   name: "Moneeb Hussain",
   mark: "MH",
   eyebrow:
-    "Computer Vision · Perception Reliability · Intelligent Automation · Multimodal AI",
+    "Computer Vision · Perception Reliability · Multimodal AI · Intelligent Automation",
   statement:
     "Building vision systems that stay reliable when the real world changes.",
-  lead: "I'm a mechatronics engineer and senior software engineer studying how vision models hold up when sensing conditions shift, such as a new camera, new lighting or a different resolution. I built a vision-driven checkout system on real conveyor hardware, and I've since run studies on camera recapture, resolution shift, and how vision-language models identify products.",
+  lead: "I'm a mechatronics engineer and senior software engineer studying how reliably vision models perform when sensing conditions shift, such as a new camera, new lighting or a different resolution. I built a vision-driven checkout system on real conveyor hardware, and I've since run studies on camera recapture, resolution shift, and how vision-language models identify products, and I'm now asking whether feature-space margins can warn of unreliable predictions before accuracy drops.",
   email: "moneebhussain539@gmail.com",
   phone: "+92 (321) 469-4262",
   phoneHref: "tel:+923214694262",
